@@ -1,0 +1,186 @@
+[
+ {
+  "key": "clip-fpha-Subject_1-pour_juice_bottle-1__juice_carton",
+  "clip": "clip-fpha-Subject_1-pour_juice_bottle-1",
+  "object": "juice_carton",
+  "kind": "\u57df\u5185",
+  "mb": 0.72,
+  "instruction": "Tilt the blue Stute juice carton from the red tray and pour downward into the white cup on the counter."
+ },
+ {
+  "key": "clip-h2o-subject1_ego-o1-2-w1__hardcover_book",
+  "clip": "clip-h2o-subject1_ego-o1-2-w1",
+  "object": "hardcover_book",
+  "kind": "\u57df\u5185",
+  "mb": 0.71,
+  "instruction": "Lift the blue hardcover book from the patterned placemat on the table and rotate it upward toward the camera."
+ },
+ {
+  "key": "clip-hoi4d-ZY20210800001-C1-N28-S100-s03-T2-0__toy_truck",
+  "clip": "clip-hoi4d-ZY20210800001-C1-N28-S100-s03-T2-0",
+  "object": "toy_truck",
+  "kind": "\u57df\u5185",
+  "mb": 0.73,
+  "instruction": "Move the green toy truck from the left cabinet to the right cabinet, placing it down on the surface."
+ },
+ {
+  "key": "clip-hoi4d-ZY20210800001-C1-N44-S099-s02-T2-0__blue_toy_car",
+  "clip": "clip-hoi4d-ZY20210800001-C1-N44-S099-s02-T2-0",
+  "object": "blue_toy_car",
+  "kind": "\u57df\u5185",
+  "mb": 0.71,
+  "instruction": "Move the blue toy car with orange wheels from the left table to the right table, placing it down."
+ },
+ {
+  "key": "clip-hoi4d-ZY20210800001-C12-N28-S165-s01-T1-1__electric_kettle",
+  "clip": "clip-hoi4d-ZY20210800001-C12-N28-S165-s01-T1-1",
+  "object": "electric_kettle",
+  "kind": "\u57df\u5185",
+  "mb": 0.69,
+  "instruction": "Move the white electric kettle from the right side of the newspaper to the left side of the newspaper."
+ },
+ {
+  "key": "clip-hoi4d-ZY20210800001-C2-N15-S212-s04-T2-1__mug",
+  "clip": "clip-hoi4d-ZY20210800001-C2-N15-S212-s04-T2-1",
+  "object": "mug",
+  "kind": "\u57df\u5185",
+  "mb": 0.7,
+  "instruction": "Move the white ceramic mug from the top table surface down and left into the open drawer."
+ },
+ {
+  "key": "clip-hoi4d-ZY20210800001-C2-N37-S063-s03-T2-0__patterned_mug",
+  "clip": "clip-hoi4d-ZY20210800001-C2-N37-S063-s03-T2-0",
+  "object": "patterned_mug",
+  "kind": "\u57df\u5185",
+  "mb": 0.72,
+  "instruction": "Pick up the red patterned mug from the pink cloth and move it to the right and up onto the white table."
+ },
+ {
+  "key": "clip-hoi4d-ZY20210800001-C7-N27-S272-s02-T2-1__bowl",
+  "clip": "clip-hoi4d-ZY20210800001-C7-N27-S272-s02-T2-1",
+  "object": "bowl",
+  "kind": "\u57df\u5185",
+  "mb": 0.75,
+  "instruction": "Pick up the white ceramic bowl from the top of the cabinet and put it down into the open drawer below."
+ },
+ {
+  "key": "clip-hoi4d-ZY20210800003-C5-N13-S058-s02-T4-0__bottle",
+  "clip": "clip-hoi4d-ZY20210800003-C5-N13-S058-s02-T4-0",
+  "object": "bottle",
+  "kind": "\u57df\u5185",
+  "mb": 0.75,
+  "instruction": "Move the red bottle with gold cap from the open drawer up to the white table surface."
+ },
+ {
+  "key": "clip-hoi4d-ZY20210800004-C1-N29-S239-s03-T1-1__red_toy_car",
+  "clip": "clip-hoi4d-ZY20210800004-C1-N29-S239-s03-T1-1",
+  "object": "red_toy_car",
+  "kind": "\u57df\u5185",
+  "mb": 0.67,
+  "instruction": "Move the red toy car from the right side of the blue towel to the left side."
+ },
+ {
+  "key": "clip-hoi4d-ZY20210800004-C12-N23-S186-s02-T2-0__kettle",
+  "clip": "clip-hoi4d-ZY20210800004-C12-N23-S186-s02-T2-0",
+  "object": "kettle",
+  "kind": "\u57df\u5185",
+  "mb": 0.71,
+  "instruction": "Pick up the pink electric kettle, tip it to pour into the blue cup, and put it back down."
+ },
+ {
+  "key": "clip-oakink2-scene_01__A001__seq__99369773ed8032d1e35d__2023-04-27-20-48--place_onto-O02_0017_00001-0__round_plate",
+  "clip": "clip-oakink2-scene_01__A001__seq__99369773ed8032d1e35d__2023-04-27-20-48--place_onto-O02_0017_00001-0",
+  "object": "round_plate",
+  "kind": "\u57df\u5185",
+  "mb": 0.72,
+  "instruction": "Lift the white round plate from the right side of the mat and place it on top of the digital scale."
+ },
+ {
+  "key": "clip-oakink2-scene_01__A003__seq__9b00499d20173000984b__2023-04-18-09-29--place_onto-O02_0017_00002-0__plate",
+  "clip": "clip-oakink2-scene_01__A003__seq__9b00499d20173000984b__2023-04-18-09-29--place_onto-O02_0017_00002-0",
+  "object": "plate",
+  "kind": "\u57df\u5185",
+  "mb": 0.69,
+  "instruction": "Place the white plate onto the electronic scale on the right."
+ },
+ {
+  "key": "clip-taco-_cut__knife__plate_-20231013_059-tool__kitchen_knife",
+  "clip": "clip-taco-_cut__knife__plate_-20231013_059-tool",
+  "object": "kitchen_knife",
+  "kind": "\u57df\u5185",
+  "mb": 0.75,
+  "instruction": "Pick up the kitchen knife with the right hand, move it onto the black plate so the knife is perpendicular to the plate's surface, and simulate cutting vegetables."
+ },
+ {
+  "key": "clip-taco-_cut__knife__plate_-20231015_279-tool__knife",
+  "clip": "clip-taco-_cut__knife__plate_-20231015_279-tool",
+  "object": "knife",
+  "kind": "\u57df\u5185",
+  "mb": 0.72,
+  "instruction": "Pick up the kitchen knife with the right hand, move it onto the plate so the knife is perpendicular to the plate surface, and make a chopping motion."
+ },
+ {
+  "key": "clip-taco-_empty__plate__box_-20230927_050-target__wooden_box",
+  "clip": "clip-taco-_empty__plate__box_-20230927_050-target",
+  "object": "wooden_box",
+  "kind": "\u57df\u5185",
+  "mb": 0.75,
+  "instruction": "Lift the wooden box on the right with the right hand, tilt it toward the white pan on the left, simulate pouring water into the pan on the left, then put the box back."
+ },
+ {
+  "key": "clip-taco-_empty__teapot__teapot_-20231031_121-tool__teapot",
+  "clip": "clip-taco-_empty__teapot__teapot_-20231031_121-tool",
+  "object": "teapot",
+  "kind": "\u57df\u5185",
+  "mb": 0.74,
+  "instruction": "Pick up the teapot on the right with the right hand, simulate pouring tea into the teapot on the left, then put the small teapot back on the right."
+ },
+ {
+  "key": "clip-w3-003L__rev_new",
+  "clip": "clip-w3-003L",
+  "object": "black game controller",
+  "kind": "\u6cdb\u5316",
+  "mb": 0.71,
+  "instruction": "Use your right hand to pick up the black game controller and move it to the left side of the table."
+ },
+ {
+  "key": "clip-w3-004__w3",
+  "clip": "clip-w3-004",
+  "object": "black game controller",
+  "kind": "\u6cdb\u5316",
+  "mb": 0.72,
+  "instruction": "Use your right hand to pick up the black game controller and move it to the right side of the table."
+ },
+ {
+  "key": "clip-w3-005__w3",
+  "clip": "clip-w3-005",
+  "object": "figurine",
+  "kind": "\u6cdb\u5316",
+  "mb": 0.72,
+  "instruction": "Pick up the figurine from the table and hold it up to inspect it."
+ },
+ {
+  "key": "clip-wild-002__r2_s99",
+  "clip": "clip-wild-002",
+  "object": "keyboard",
+  "kind": "\u6cdb\u5316",
+  "mb": 0.69,
+  "instruction": "Take both hands and pick up the keyboard, raise it slightly, and then put it back in its original position."
+ },
+ {
+  "key": "clip-wild-006__r3_s2024",
+  "clip": "clip-wild-006",
+  "object": "mouse",
+  "kind": "\u6cdb\u5316",
+  "mb": 0.71,
+  "instruction": "The right hand rests on the black mouse and nudges it a short distance to the left on the desk."
+ },
+ {
+  "key": "clip-wild-007__s99",
+  "clip": "clip-wild-007",
+  "object": "cup",
+  "kind": "\u6cdb\u5316",
+  "mb": 0.69,
+  "instruction": "Use your right hand to pick up the cyan cup on the right and simulate the action of pouring water into the bottle on the left."
+ }
+]

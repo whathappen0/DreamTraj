@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DreamTraj — Generating 6-DoF Object Trajectories by Reading Unrendered Video Diffusion Latents</title>
+<style>
+:root{
+  --bg:#0b0c0e; --panel:#141619; --line:#24272c; --fg:#f2f3f5; --dim:#8a8f98;
+  --accent:#8cd68c; --warn:#e8a860;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+     font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{padding:72px 0 40px;text-align:center;border-bottom:1px solid var(--line)}
+h1{margin:0 0 14px;font-size:44px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+h1 .n{color:var(--accent)}
+.sub{margin:0 auto;max-width:760px;color:var(--dim);font-size:19px;text-wrap:balance}
+.authors{margin:26px 0 6px;display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;
+         font-size:17px;color:#cfd3d9}
+.authors sup{color:var(--dim);font-size:11px;margin-left:1px}
+.affil{margin:0;color:var(--dim);font-size:14.5px;max-width:860px;margin:0 auto;
+       text-wrap:balance;line-height:1.5}
+.affil sup{font-size:10.5px;margin-right:1px}
+.note{margin:8px 0 0;color:#6c7178;font-size:12.5px}
+.links{margin:24px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;
+     border:1px solid var(--line);background:var(--panel);color:#aeb4bc;font-size:14.5px;
+     text-decoration:none;cursor:default}
+.btn em{font-style:normal;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+        color:#6c7178;border-left:1px solid #2c3037;padding-left:8px}
+h2{margin:56px 0 4px;font-size:15px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+h2+p.lede{margin:0 0 20px;color:var(--dim)}
+section{padding-bottom:8px}
+
+.video{margin-top:20px;aspect-ratio:16/9;background:var(--panel);border:1px dashed #33373d;
+       border-radius:12px;display:flex;align-items:center;justify-content:center;
+       flex-direction:column;gap:8px;color:#5b6068}
+.video b{color:#7d838b;font-weight:600;font-size:15px}
+
+.viewer{margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+        overflow:hidden}
+.stage{position:relative}
+#gl{display:block;width:100%;aspect-ratio:16/9;background:#000;cursor:grab}
+#origbtn{position:absolute;right:12px;bottom:12px;padding:7px 12px;border-radius:7px;
+         background:rgba(12,14,17,.78);border:1px solid #343a42;color:#c3c9d1;font-size:12.5px;
+         width:auto;height:auto;backdrop-filter:blur(3px)}
+#origbtn:hover{background:rgba(28,32,38,.92);color:var(--fg)}
+#origbox{position:absolute;right:12px;bottom:12px;width:min(46%,360px);display:none;
+         flex-direction:column;align-items:flex-end;gap:6px}
+#origbox.on{display:flex}
+#origbox img{width:100%;border-radius:8px;border:1px solid #3a4048;
+             box-shadow:0 6px 20px rgba(0,0,0,.6);background:#000;display:block}
+#origbox .cap{font-size:12px;color:#9aa1aa;background:rgba(12,14,17,.78);padding:4px 9px;
+              border-radius:6px}
+#gl:active{cursor:grabbing}
+.bar{display:flex;align-items:center;gap:14px;padding:12px 14px;border-top:1px solid var(--line);
+     flex-wrap:wrap}
+button{background:#1b1e22;color:var(--fg);border:1px solid #303540;border-radius:7px;
+       width:38px;height:34px;font-size:13px;cursor:pointer}
+button:hover{background:#23272d}
+
+#pager{display:flex;flex-wrap:wrap;gap:10px 26px;padding:12px 14px;
+       border-top:1px solid var(--line)}
+.pgroup{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plabel{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+        white-space:nowrap}
+.pnums{display:flex;flex-wrap:wrap;gap:5px}
+.pnum{width:30px;height:28px;font-size:12.5px;font-variant-numeric:tabular-nums;
+      color:#9aa1aa;border-radius:6px}
+.pnum.on{background:var(--accent);border-color:var(--accent);color:#0b0c0e;font-weight:600}
+input[type=range]{flex:1;min-width:180px;accent-color:var(--accent)}
+#tlab{font-variant-numeric:tabular-nums;color:var(--accent);font-size:14px;min-width:52px;text-align:right}
+#instr{padding:12px 14px 0;font-size:15.5px;color:var(--fg);line-height:1.5}
+#meta{display:flex;gap:16px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);
+      font-size:14px;align-items:baseline}
+#meta .dim{color:var(--dim)}
+#meta .warn{color:var(--warn)}
+#status{color:var(--dim);font-size:13px;padding:0 14px 10px}
+.hint{margin-top:10px;color:var(--dim);font-size:13.5px}
+
+.fig{width:100%;margin-top:18px;display:block}
+.contrib{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:14px;
+         grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.contrib li{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+            padding:16px 18px;font-size:14.5px;line-height:1.62;color:var(--dim)}
+.contrib b{display:block;color:var(--fg);font-size:15px;margin-bottom:4px}
+
+.grid64{width:100%;margin-top:18px;border-radius:10px;display:block;background:#000}
+.hero{width:100%;margin-top:18px;border-radius:12px;display:block;background:#000;
+      aspect-ratio:16/9}
+
+footer{margin-top:72px;padding:28px 0 60px;border-top:1px solid var(--line);
+       color:#63686f;font-size:13.5px;text-align:center}
+@media (max-width:640px){h1{font-size:30px}.sub{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Dream<span class="n">Traj</span></h1>
+  <p class="sub">Generating 6-DoF object trajectories by reading unrendered
+     video diffusion latents — from a single image and one instruction.</p>
+
+  <p class="authors">
+    <span>Tongsheng&nbsp;Ding<sup>1&#8202;*</sup></span><span>Yixuan&nbsp;Yang<sup>1,3&#8202;*</sup></span>
+    <span>Zhen&nbsp;Luo<sup>2,1&#8202;*</sup></span><span>Boyu&nbsp;Wang<sup>1</sup></span>
+    <span>Luyang&nbsp;Xie<sup>1</sup></span><span>Jinyu&nbsp;Yang<sup>4&#8202;†</sup></span>
+    <span>Feng&nbsp;Zheng<sup>1,5</sup></span>
+  </p>
+  <p class="affil">
+    <sup>1</sup>Southern University of Science and Technology&nbsp;&nbsp;<sup>2</sup>Shanghai Innovation Institute&nbsp;&nbsp;<sup>3</sup>University of Warwick&nbsp;&nbsp;<sup>4</sup>Harbin Institute of Technology, Shenzhen&nbsp;&nbsp;<sup>5</sup>SpatialtemporalAI
+  </p>
+  <p class="note">* Equal contribution&nbsp;&nbsp;&nbsp;† Corresponding author</p>
+  <p class="links">
+    <a class="btn" aria-disabled="true">📄 Paper<em>soon</em></a>
+    <a class="btn" href="https://github.com/whathappen0/DreamTraj">💻 Code</a>
+    <a class="btn" aria-disabled="true">🗂 MOVE dataset<em>soon</em></a>
+  </p>
+</div></header>
+
+<div class="wrap">
+
+<section>
+  <video class="hero" style="margin-top:34px" src="assets/dreamtraj_main.mp4" poster="assets/poster.jpg"
+         controls preload="metadata" playsinline></video>
+</section>
+
+<section>
+  <h2>Method</h2>
+  <p class="lede">An image and an instruction go into a frozen image-to-video diffusion model.
+     At denoising step 16 of 40 we tap two signals out of it — a query–key attention track and
+     pooled hidden states — and a small Reader turns them into a 6-DoF trajectory.</p>
+  <img class="fig" src="assets/overview.svg" alt="DreamTraj framework overview">
+  <ul class="contrib">
+    <li><b>The MOVE dataset.</b> 5,038 egocentric object trajectories, each paired with a
+        fine-grained natural-language instruction rather than a coarse verb–noun label.</li>
+    <li><b>Trajectories from the latents, not from pixels.</b> The generative backbone has already
+        committed to how the object will move well before the video is rendered. DreamTraj decodes
+        that commitment directly out of the model's intermediate representations, instead of
+        finishing the generation and recovering motion from the rendered frames — to our knowledge
+        the first method to do so.</li>
+    <li><b>A 7.1M-parameter Reader.</b> A lightweight flow-matching DiT decodes query–key attention
+        tracks and pooled hidden states into 13 relative 6-DoF poses. The backbone stays frozen;
+        the Reader is the only trained component.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>MOVE dataset</h2>
+  <p class="lede">5,038 egocentric object trajectories across six corpora, each paired with a
+     fine-grained natural-language instruction rather than a coarse verb–noun label.</p>
+  <video class="grid64" src="assets/move_grid64.mp4" autoplay loop muted playsinline></video>
+</section>
+
+<section>
+  <h2>Interactive results</h2>
+  <p class="lede">The scene is reconstructed from the single input frame; the object is placed
+     at the 13 predicted poses. Drag to orbit, right-drag to pan, scroll to zoom — the camera
+     is unconstrained, so it can leave the region the input image covers. Scrub the timeline
+     to step through the trajectory, and press ⟲ to return to the original viewpoint.</p>
+
+  <div class="viewer">
+    <div class="stage">
+      <canvas id="gl"></canvas>
+      <button id="origbtn" title="show the input frame">🖼 anchor frame</button>
+      <div id="origbox">
+        <img id="orig" alt="the single input frame this scene was reconstructed from">
+        <span class="cap">anchor frame — the only image the model sees · click to hide</span>
+      </div>
+    </div>
+    <div class="bar">
+      <button id="play" title="play / pause">▶</button>
+      <input type="range" id="t" min="0" max="12" step="0.01" value="0">
+      <span id="tlab">0 / 12</span>
+      <button id="reset" title="reset camera">⟲</button>
+    </div>
+    <div id="pager"></div>
+    <div id="instr"></div>
+    <div id="meta"></div>
+    <div id="status"></div>
+  </div>
+</section>
+
+</div>
+
+<footer>Paper, code and dataset links above are placeholders until release.</footer>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="lib/GLTFLoader.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>
