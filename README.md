@@ -8,6 +8,8 @@ Instead of generating a video and recovering motion from the pixels, it reads
 motion directly from the internal representations of a frozen image-to-video
 diffusion model at an early denoising step.
 
+**Paper:** https://arxiv.org/abs/2608.00486
+
 **Project page:** https://whathappen0.github.io/DreamTraj/
 
 The project page includes the method overview, the main video, and an
