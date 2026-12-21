@@ -2,6 +2,8 @@
 
 **Generating 6-DoF Object Trajectories by Reading Unrendered Video Diffusion Latents**
 
+![AAAI 2027](https://img.shields.io/badge/AAAI-2027-2ea44f)
+
 [Paper](https://arxiv.org/abs/2608.00486) · [Project page](https://whathappen0.github.io/DreamTraj/) · [Reader checkpoints](https://huggingface.co/dts1347/DreamTraj) · [MOVE dataset](https://huggingface.co/datasets/dts1347/MOVE)
 
 DreamTraj predicts a 6-DoF object trajectory from **a single RGB image and one
