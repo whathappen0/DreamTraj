@@ -43,9 +43,6 @@ EXAMPLES = {
     "bowl": dict(
         image="examples/move_bowl.jpg", object="white ceramic bowl", seed=0,
         instruction="Pick up the white ceramic bowl from the top of the cabinet and put it down into the open drawer below."),
-    "spatula": dict(
-        image="examples/move_spatula.jpg", object="red plastic spatula", seed=1, letterbox=True,
-        instruction="Place the red spatula on the white plate on the left side of the table."),
     "cup_pour": dict(
         image="examples/real_cup_pour.jpg", object="cup", seed=2024,
         instruction="Use your right hand to pick up the cyan cup on the right and simulate the action of pouring water into the bottle on the left."),
