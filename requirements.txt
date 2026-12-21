@@ -1,0 +1,15 @@
+# Tested with Python 3.12 and torch 2.9.1.  Install a CUDA build of torch and torchvision first.
+transformers==4.51.3
+diffusers==0.36.0
+sam2==1.1.0
+huggingface_hub>=0.34,<1.0
+safetensors
+einops
+ftfy
+regex
+sentencepiece
+protobuf
+numpy
+opencv-python
+pillow
+imageio[ffmpeg]
