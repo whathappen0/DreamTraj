@@ -35,7 +35,7 @@ git clone https://github.com/buoyancy99/large-video-planner third_party/large-vi
 | Model | Where to get it | Default location (flag) |
 |---|---|---|
 | Wan2.2-I2V-A14B (frozen video model) | [Wan-AI/Wan2.2-I2V-A14B](https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B) | `checkpoints/Wan2.2-I2V-A14B` (`--wan-dir`) |
-| DreamTraj Reader, 5 folds, 174 MB | [dts1347/DreamTraj](https://huggingface.co/dts1347/DreamTraj) or [Baidu Netdisk](https://pan.baidu.com/s/1uQh8mfQEEAYJOLtmyCKayg?pwd=move) | `checkpoints/reader` (`--reader`) |
+| DreamTraj Reader, 5 folds, 174 MB | [dts1347/DreamTraj](https://huggingface.co/dts1347/DreamTraj) or [Baidu Netdisk](https://pan.baidu.com/s/1uQh8mfQEEAYJOLtmyCKayg?pwd=move) (code `move`) | `checkpoints/reader` (`--reader`) |
 | SAM 2 (Hiera-L) | `sam2_hiera_large.pt` from [facebook/sam2-hiera-large](https://huggingface.co/facebook/sam2-hiera-large) | `checkpoints/sam2_hiera_large.pt` (`--sam2`) |
 | GroundingDINO (base) | downloaded automatically: `IDEA-Research/grounding-dino-base` | (`--gdino`) |
 | SigLIP 2 (base) | downloaded automatically: `google/siglip2-base-patch16-224` | (`--siglip`) |
@@ -109,7 +109,7 @@ Usage is described at the top of each script.
 We release the model-generated part of MOVE: 2,063 trajectories labelled on videos that
 Wan2.2 generated from a first frame and an instruction.
 
-Download from [Hugging Face](https://huggingface.co/datasets/dts1347/MOVE) or [Baidu Netdisk](https://pan.baidu.com/s/1uQh8mfQEEAYJOLtmyCKayg?pwd=move).
+Download from [Hugging Face](https://huggingface.co/datasets/dts1347/MOVE) or [Baidu Netdisk](https://pan.baidu.com/s/1uQh8mfQEEAYJOLtmyCKayg?pwd=move) (code `move`).
 
 | File | Content |
 |---|---|
