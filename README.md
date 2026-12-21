@@ -17,7 +17,7 @@ frame is ever decoded.
 ## Installation
 
 ```bash
-git clone https://github.com/whathappen0/DreamTraj && cd DreamTraj
+git clone https://github.com/whathappen0/DreamTraj && cd DreamTraj 
 conda create -n dreamtraj python=3.12 -y && conda activate dreamtraj
 pip install torch torchvision                      # a CUDA build; tested with torch 2.9.1
 pip install -r requirements.txt
